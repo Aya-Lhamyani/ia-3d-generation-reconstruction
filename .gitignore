@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Projet 3D
+data/raw/
+*.ply
+*.pth
+*.npz
+*.zip

@@ -1,0 +1,19 @@
+# Notebook 02 : baseline auto-encodeur sur nuages de points
+data:
+  file: modelnet10_3cls_1024.npz      # version v1 (voir data/README.md)
+  categories: [chair, table, bed]
+  n_points: 1024
+  val_ratio: 0.1
+  seed: 42
+model:
+  name: PointAE                       # src/models.py
+  latent: 128
+train:
+  epochs: 100
+  batch_size: 32
+  optimizer: adam
+  lr: 1.0e-3
+  loss: chamfer                       # distances au carré, moyennées
+  seed: 42
+result:
+  chamfer_test: 0.00464

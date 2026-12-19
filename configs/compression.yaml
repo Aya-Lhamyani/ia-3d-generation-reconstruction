@@ -1,0 +1,23 @@
+# Notebook 07 : compression du modèle Gaussian Splatting, sans réentraînement (src/gs_utils.py : variant)
+# keep : fraction de gaussiennes gardées ; sh_degree : degré des harmoniques sphériques ;
+# fp16 : demi-précision ; crit : critère d'importance pour l'élagage.
+checkpoint: MyDrive/ia3d/results_gs/teddy_7k/ckpts/ckpt_6999_rank0.pt
+evaluation:
+  test_views: 13                      # une image sur huit
+  metrics: [PSNR, SSIM, LPIPS]
+  lpips_net: alex
+  speed: {repeats: 50, warmup: 10, statistic: median}
+variants:
+  - {name: "référence (fp32, SH3, 100 %)",   keep: 1.0, sh_degree: 3, fp16: false, crit: opacite_x_volume}
+  - {name: "fp16 seul",                      keep: 1.0, sh_degree: 3, fp16: true,  crit: opacite_x_volume}
+  - {name: "SH degré 1",                     keep: 1.0, sh_degree: 1, fp16: false, crit: opacite_x_volume}
+  - {name: "SH degré 0",                     keep: 1.0, sh_degree: 0, fp16: false, crit: opacite_x_volume}
+  - {name: "SH degré 1 + fp16",              keep: 1.0, sh_degree: 1, fp16: true,  crit: opacite_x_volume}
+  - {name: "SH degré 0 + fp16",              keep: 1.0, sh_degree: 0, fp16: true,  crit: opacite_x_volume}
+  - {name: "garde 70 % (opacité x volume)",  keep: 0.7, sh_degree: 3, fp16: false, crit: opacite_x_volume}
+  - {name: "garde 50 % (opacité x volume)",  keep: 0.5, sh_degree: 3, fp16: false, crit: opacite_x_volume}
+  - {name: "garde 50 % (opacité seule)",     keep: 0.5, sh_degree: 3, fp16: false, crit: opacite}
+  - {name: "70 % (op x vol) + SH1 + fp16",   keep: 0.7, sh_degree: 1, fp16: true,  crit: opacite_x_volume}
+  - {name: "50 % (op x vol) + SH1 + fp16",   keep: 0.5, sh_degree: 1, fp16: true,  crit: opacite_x_volume}
+  - {name: "50 % (op x vol) + SH0 + fp16",   keep: 0.5, sh_degree: 0, fp16: true,  crit: opacite_x_volume}
+results: results/compression_gs.csv

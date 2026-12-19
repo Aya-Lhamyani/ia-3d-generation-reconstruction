@@ -1,0 +1,30 @@
+# Notebook 03 : VAE sur nuages de points
+data:
+  file: modelnet10_3cls_1024.npz      # version v1
+  categories: [chair, table, bed]
+  n_points: 1024
+  val_ratio: 0.1
+  seed: 42
+model:
+  name: PointVAE                      # src/models.py
+  latent: 128
+train:
+  epochs: 100
+  batch_size: 32
+  optimizer: adam
+  lr: 1.0e-3
+  loss: chamfer + beta * KL
+  beta_max: 1.0e-4                    # réglage retenu
+  warmup_epochs: 30                   # beta monte linéairement jusqu'à beta_max
+  seed: 42
+evaluation:
+  n_generated: 200                    # z tiré dans N(0, I), graine 0
+  metrics: [chamfer_recon_test, qualite_gen_to_test, mmd_test_to_gen, couverture]
+  train_subset_for_copy_test: 300     # graine 1
+experiments:
+  beta_sweep: [1.0e-4, 1.0e-3, 1.0e-2]      # results/comparaison_beta.csv
+  fitted_gaussian_sampling: true            # essai sans gain (couverture identique)
+result:
+  chamfer_test: 0.00749
+  kl_epoch_100: 11.3
+  couverture_pct: 31.3

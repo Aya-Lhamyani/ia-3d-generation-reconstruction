@@ -1,0 +1,29 @@
+# Notebook 04 : VAE conditionnel par catégorie
+data:
+  file: modelnet10_3cls_1024_v2.npz   # version v2
+  categories: [chair, table, bed]     # étiquettes 0, 1, 2
+  max_train: {chair: 600, table: null, bed: null}   # null = tous les objets
+  n_points: 1024
+  val_ratio: 0.1
+  seed: 42
+model:
+  name: CVAE                          # src/models.py
+  latent: 128
+  n_classes: 3
+train:
+  epochs: 150
+  batch_size: 32
+  optimizer: adam
+  lr: 1.0e-3
+  loss: chamfer + beta * KL
+  beta_max: 1.0e-4
+  warmup_epochs: 30
+  augmentation:
+    rotate_z_max_deg: 15
+  seed: 42
+  checkpoint: MyDrive/ia3d/cvae_beta1e-4.pth
+evaluation:
+  n_generated_per_class: 67           # graine 0
+result:
+  chamfer_test: 0.00572
+  couverture_pct: 33.3

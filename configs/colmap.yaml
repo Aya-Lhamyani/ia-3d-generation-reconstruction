@@ -1,0 +1,17 @@
+# Notebook 06 : estimation des poses de caméra avec COLMAP 3.9.1 (sur CPU, Colab)
+images: MyDrive/ia3d/scene_teddybear/images   # 100 images 1280 x 720 (notebook 05)
+feature_extractor:
+  ImageReader.single_camera: 1
+  ImageReader.camera_model: SIMPLE_RADIAL
+  SiftExtraction.use_gpu: 0
+  SiftExtraction.max_num_features: 4096
+matcher:
+  type: sequential_matcher            # images issues d'une vidéo : on compare les voisines
+  SiftMatching.use_gpu: 0
+  SequentialMatching.overlap: 15
+mapper: default
+result:
+  registered_images: 100              # sur 100
+  points_3d: 43995
+  mean_reprojection_error_px: 0.609
+  durations_min: {extraction: 3.2, matching: 14.0, mapper: 3.6}
